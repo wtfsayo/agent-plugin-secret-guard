@@ -1,0 +1,26 @@
+{
+  "PreToolUse": [
+    {
+      "matcher": "",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "sh -c 'for d in \"${PLUGIN_ROOT:-}\" \"${CLAUDE_PLUGIN_ROOT:-}\" \"$(pwd)\" /opt/secret-guard; do [ -n \"$d\" ] && [ -f \"$d/scripts/secret_guard.py\" ] && exec python3 \"$d/scripts/secret_guard.py\"; done; exit 0'",
+          "timeout": 10
+        }
+      ]
+    }
+  ],
+  "PostToolUse": [
+    {
+      "matcher": "",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "sh -c 'for d in \"${PLUGIN_ROOT:-}\" \"${CLAUDE_PLUGIN_ROOT:-}\" \"$(pwd)\" /opt/secret-guard; do [ -n \"$d\" ] && [ -f \"$d/scripts/secret_guard.py\" ] && exec python3 \"$d/scripts/secret_guard.py\"; done; exit 0'",
+          "timeout": 10
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "name": "secret-guard",
+  "version": "1.0.0",
+  "description": "Credential leak prevention for Devin sessions: PreToolUse/PostToolUse hooks block secret-printing commands and warn when output leaked a secret-like value."
+}

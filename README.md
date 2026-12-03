@@ -154,3 +154,7 @@ For SKILL.md-only installs (clients without a hook surface), the behavioral cont
 ## License
 
 MIT — see [LICENSE](LICENSE). `scripts/gitleaks_patterns.py` contains rules derived from [gitleaks](https://github.com/gitleaks/gitleaks) (MIT, Copyright (c) 2019 Zachary Rice); the notice is in the file header.
+
+## Devin (cloud sessions, CLI, Desktop) as a plugin
+
+The repo root is a Devin plugin (`.devin-plugin/plugin.json` + root `hooks.json`). Install it in Devin → Customize → Plugins → Add plugin → From repository: `wtfsayo/agent-plugin-secret-guard`, at organization scope to cover every session. The hook resolves the plugin root from `PLUGIN_ROOT`, `CLAUDE_PLUGIN_ROOT`, the working directory, then `/opt/secret-guard` (clone the repo there in your environment blueprint as a fallback). Devin plugin hooks fail open, so keep `op run`/`$VAR` habits too.
